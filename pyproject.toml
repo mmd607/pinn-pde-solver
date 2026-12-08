@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinn-pde-solver"
+version = "0.1.0"
+description = "Physics-informed neural networks from scratch: Burgers, Helmholtz, Allen-Cahn and multi-scale Poisson with loss balancing, causal training, adaptive sampling, Fourier features and L-BFGS, scored against independent reference solvers; plus PDE parameter identification."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pinn = "pinn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
